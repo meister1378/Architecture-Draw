@@ -39,22 +39,15 @@ LRS = [load(f"lr_{k}.png") for k in range(9)]
 WARP, CONF = load("warped.png"), load("conf.png")
 CORR = load("corr.png", cv2.COLORMAP_INFERNO)
 TREF, TNBR = load("tile_ref.png"), load("tile_nbr.png")
-# README result image (img/result_comparison.png, 3x2 tiles of 1024x768): tile 0 = LR input, tile 4 = PAFuNet
+# README result image (img/result_comparison.png): [Low-Res Input | PAFuNet (x4)], 2 x 640x480
 comp = cv2.cvtColor(cv2.imread(os.path.join(IMG, "result_comparison.png")), cv2.COLOR_BGR2RGB)
-TW_, TH_, G_ = 1024, 768, 6
-
-
-def tile(i):
-    c, r = i % 3, i // 3
-    return comp[r * (TH_ + G_):r * (TH_ + G_) + TH_, c * (TW_ + G_):c * (TW_ + G_) + TW_]
-
-
-OUT = tile(4)[112:712, 112:912]          # 4:3 crop below the burnt-in label
+X0, Y0, CW, CH = 110, 120, 400, 300      # 4:3 crop that avoids the burnt-in labels (same as BiaSRNet)
+OUT = comp[Y0:Y0 + CH, 640 + X0:640 + X0 + CW]
 
 
 def crop(a):
-    """LR-scale zoom window (48x64) -> same 4:3 region as OUT (x16 scale)."""
-    return cv2.resize(a[7:45, 7:57], (400, 300), interpolation=cv2.INTER_NEAREST)
+    """LR frame (120x160) -> the same region as OUT (x4 scale)."""
+    return cv2.resize(a[Y0 // 4:(Y0 + CH) // 4, X0 // 4:(X0 + CW) // 4], (CW, CH), interpolation=cv2.INTER_NEAREST)
 
 
 fig, ax = canvas(22.0, 8.8, 220, 88)
