@@ -21,7 +21,9 @@ inp = rc[66:538, 68:588]          # real raw input (2x2 grid, top-left tile)
 out = rc[646:1118, 68:588]        # NePFNet restored (2x2 grid, bottom-left tile)
 tp = np.load(os.path.join(REPO, "prompts", "type7.npy"))[2]  # type prompt used by infer.py ('noise')
 
-fig, ax = canvas(18.0, 7.5, 180, 75)
+X0 = -2.5                                   # extra left margin: input frame sits further from the panel
+fig, ax = canvas(18.0 * (180 - X0) / 180, 7.5, 180, 75)
+ax.set_xlim(X0, 180)
 
 # ---------------- geometry -----------------
 L = {1: 42.0, 2: 31.5, 3: 21.0, 4: 10.5}   # level centre lines
@@ -133,11 +135,13 @@ arrow(ax, (135.5, 23.75), (129.5, 23.75))
 arrow(ax, (134.8, 12.9), (129.5, 12.9))
 
 # ---------------- transformer block inset -----------------
-shadow_box(ax, 22.0, 51.5, 134.5, 22.5, WHITE, r=1.4, z=1)
-text(ax, 34.5, 64.2, "Transformer", fs=16)
-text(ax, 34.5, 60.4, r"Block $\mathcal{B}$", fs=16)
+shadow_box(ax, 20, 51.5, 136.5, 22.5, WHITE, r=1.4, z=1)   # same x/width as the NePFNet panel
+TDX = -3.85                                   # horizontal shift centring the inset contents
+text(ax, 34.5 + TDX, 64.2, "Transformer", fs=16)
+text(ax, 34.5 + TDX, 60.4, r"Block $\mathcal{B}$", fs=16)
 YC, YR = 60.5, 70.6
-x_h, ln1, mdta, p1, ln2, gdfn, p2 = 50.0, (53.5, 6.0), (62.5, 35.0), 101.0, (106.0, 6.0), (115.0, 31.0), 149.0
+x_h, ln1, mdta, p1, ln2, gdfn, p2 = (50.0 + TDX, (53.5 + TDX, 6.0), (62.5 + TDX, 35.0), 101.0 + TDX, (106.0 + TDX, 6.0),
+                                     (115.0 + TDX, 31.0), 149.0 + TDX)
 text(ax, x_h, YC, r"$h$", fs=16)
 arrow(ax, (x_h + 1.2, YC), (ln1[0], YC))
 shadow_box(ax, ln1[0], YC - 2.5, ln1[1], 5.0, BLUE, r=0.7, z=3)
@@ -174,10 +178,11 @@ arrow(ax, (p2, YR), (p2, YC + 1.4))
 
 # ---------------- input / output -----------------
 IW, IH = 17.0, 15.4
-img(ax, inp, 1.5, L[1] - IH / 2, IW, IH)
-text(ax, 10.0, 56.6, "Raw frame", fs=16)
-text(ax, 10.0, 52.6, r"$x\in[0,1]^{H\times W}$", fs=14)
-arrow(ax, (1.5 + IW, L[1]), (e0[0], L[1]))
+IX = -1.0
+img(ax, inp, IX, L[1] - IH / 2, IW, IH)
+text(ax, IX + IW / 2, 56.6, "Raw frame", fs=16)
+text(ax, IX + IW / 2, 52.6, r"$x\in[0,1]^{H\times W}$", fs=14)
+arrow(ax, (IX + IW, L[1]), (e0[0], L[1]))
 
 plus(ax, 153.0, L[1], r=1.5)
 arrow(ax, (f6[1], L[1]), (151.5, L[1]))
@@ -188,7 +193,7 @@ text(ax, OX + IW / 2, 56.6, "Restored", fs=16)
 text(ax, OX + IW / 2, 52.6, r"$\hat{y}\in[0,1]^{H\times W}$", fs=14)
 
 # global residual: x added after the output conv + F6
-polyline(ax, [(10.0, L[1] - IH / 2), (10.0, 1.6), (153.0, 1.6), (153.0, L[1] - 6.0)], c="#4d7a3a")
+polyline(ax, [(IX + IW / 2, L[1] - IH / 2), (IX + IW / 2, 1.6), (153.0, 1.6), (153.0, L[1] - 6.0)], c="#4d7a3a")
 arrow(ax, (153.0, L[1] - 6.0), (153.0, L[1] - 1.5), c="#4d7a3a")
 text(ax, 151.2, 20.5, r"global residual $+\,x$", fs=13, rotation=90, style="italic", color="#4d7a3a")
 
