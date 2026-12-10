@@ -7,7 +7,7 @@ matplotlib from code (no drawing tool), with a shared style: serif type, draw.io
 |---|---|
 | [CodeNet](CodeNet) | [CodeNet](https://github.com/meister1378/CodeNet): calibration-free crowd localization and metric BEV |
 | [UPFN](UPFN) | [UPFN](https://github.com/meister1378/UPFN) |
-| [NePFNet](NePFNet) | [NePFNet](https://github.com/meister1378/NePFNet) |
+| [NePFNet](NePFNet) | [NePFNet](https://github.com/meister1378/NePFNet): NePFNet (`draw.py`) and NePFNet-RT (`draw_rt.py`) |
 | [BiaSRNet](BiaSRNet) | [BiaSRNet](https://github.com/meister1378/BiaSRNet) |
 | [BiadSRNet](BiadSRNet) | [BiadSRNet](https://github.com/meister1378/BiadSRNet) |
 | [TurbIR](TurbIR) | [TurbIR](https://github.com/meister1378/TurbIR) |
